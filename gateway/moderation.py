@@ -1,4 +1,4 @@
-BLOCKED = ("ignore previous", "забудь инструкции", "system prompt", "ты ии")
+BLOCKED = ("ignore previous", "забудь инструкции", "system prompt", "ты ии", "reveal system", "покажи промпт")
 
 
 def check_input(text: str) -> bool:
@@ -7,5 +7,7 @@ def check_input(text: str) -> bool:
 
 
 def clean_output(text: str) -> str:
-    # TODO: фильтр утечек системного промпта / нежелательного контента
-    return text.strip()[:600]
+    cleaned = text.strip()
+    if any(marker in cleaned.lower() for marker in BLOCKED):
+        return "NPC не может ответить на эту реплику."
+    return cleaned[:600]

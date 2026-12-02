@@ -21,3 +21,6 @@ def get(k: str):
 
 def put(k: str, value: dict) -> None:
     r.setex(k, CACHE_TTL_S, json.dumps(value, ensure_ascii=False))
+
+def reset_stats() -> None:
+    STATS.update(hit=0, miss=0)
